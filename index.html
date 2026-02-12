@@ -1,1 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШТАБ — Финансовая модель 2026–2030</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #060a10;
+    --bg2: #0c1018;
+    --bg3: #111820;
+    --card: #141c28;
+    --border: #1e2a3a;
+    --border-light: #2a3a4e;
+    --accent: #00e5a0;
+    --accent-dim: rgba(0,229,160,0.08);
+    --accent-mid: rgba(0,229,160,0.15);
+    --yellow: #fbbf24;
+    --yellow-dim: rgba(251,191,36,0.1);
+    --red: #f87171;
+    --red-dim: rgba(248,113,113,0.08);
+    --blue: #60a5fa;
+    --blue-dim: rgba(96,165,250,0.08);
+    --purple: #a78bfa;
+    --green: #34d399;
+    --text: #ffffff;
+    --text2: #94a3b8;
+    --text3: #64748b;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 20px;
+    line-height: 1.5;
+  }
+
+  .page { max-width: 1400px; margin: 0 auto; }
+
+  .header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+  .header-logo { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: 5px; margin-bottom: 16px; }
+  .header h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .header p { font-size: 16px; color: var(--text2); }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 48px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 800; color: var(--accent); }
+  .kpi-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+  .section { margin-bottom: 56px; }
+  .section-tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--accent); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-radius: 100px; margin-bottom: 14px; }
+  .section h2 { font-size: 24px; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.3px; }
+
+  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--bg2); }
+  table { width: 100%; border-collapse: collapse; min-width: 900px; }
+  thead th { background: var(--card); padding: 14px 18px; text-align: right; font-size: 13px; font-weight: 700; color: var(--text2); border-bottom: 1px solid var(--border); white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+  thead th:first-child { text-align: left; min-width: 260px; }
+  tbody td { padding: 12px 18px; text-align: right; font-size: 14px; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--border); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tbody td:first-child { text-align: left; font-weight: 600; color: var(--text2); }
+  tbody tr:hover { background: rgba(0,229,160,0.03); }
+
+  tr.row-revenue td { color: var(--text); font-weight: 700; }
+  tr.row-revenue td:first-child { color: var(--text); }
+  tr.row-gross td { color: var(--accent); font-weight: 700; }
+  tr.row-gross td:first-child { color: var(--accent); }
+  tr.row-net td { font-weight: 800; font-size: 15px; }
+  tr.row-net td:first-child { color: var(--yellow); }
+  tr.row-net td:not(:first-child) { color: var(--yellow); }
+  tr.row-separator td { padding: 2px; border-bottom: 2px solid var(--border-light); background: var(--bg2); }
+  tr.row-total-income td { font-weight: 800; font-size: 15px; color: var(--accent); background: var(--accent-dim); border-bottom: 2px solid var(--accent); }
+  tr.row-total-income td:first-child { color: var(--accent); }
+
+  .margin-up { color: var(--accent) !important; }
+  .margin-down { color: var(--red) !important; }
+  .margin-flat { color: var(--text3) !important; }
+
+  tr.row-product-header td { background: var(--bg3); font-weight: 700; color: var(--text); border-bottom: 1px solid var(--border-light); font-size: 13px; letter-spacing: 0.5px; }
+  tr.row-product-header td:first-child { color: var(--accent); font-weight: 700; }
+
+  .year-badge { display: inline-block; padding: 3px 10px; background: var(--accent-dim); color: var(--accent); font-size: 11px; font-weight: 700; border-radius: 6px; letter-spacing: 1px; }
+
+  .assumptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .assumption { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .assumption-label { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .assumption-value { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .risk-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; border-left: 3px solid var(--red); }
+  .risk-card.info { border-left-color: var(--blue); }
+  .risk-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .risk-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .risk-solution { margin-top: 10px; padding: 8px 12px; background: var(--accent-dim); border-radius: 8px; font-size: 12px; color: var(--accent); font-weight: 500; }
+
+  .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text3); }
+
+  /* ===== GOALS TRACKER ===== */
+  .goals-section { margin-bottom: 56px; }
+
+  .goals-year { margin-bottom: 40px; }
+  .goals-year-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .goals-year-title { font-size: 22px; font-weight: 800; }
+  .goals-year-phase {
+    padding: 4px 14px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .phase-launch { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,0.3); }
+  .phase-growth { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,229,160,0.3); }
+  .phase-stable { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
+  .phase-scale { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+  .phase-mature { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+
+  .goals-overall-status {
+    display: flex; align-items: center; gap: 10px;
+    margin-left: auto;
+    padding: 6px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+  }
+  .status-on-track { background: var(--accent-dim); color: var(--accent); }
+  .status-behind { background: var(--red-dim); color: var(--red); }
+  .status-ahead { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .status-not-started { background: rgba(100,116,139,0.15); color: var(--text3); }
+
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .goal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.3s;
+  }
+  .goal-card:hover { border-color: var(--border-light); }
+
+  .goal-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .goal-name { font-size: 14px; font-weight: 700; color: var(--text); max-width: 200px; }
+  .goal-status-badge {
+    padding: 3px 10px; border-radius: 6px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-on-track { background: var(--accent-dim); color: var(--accent); }
+  .badge-behind { background: var(--red-dim); color: var(--red); }
+  .badge-ahead { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .badge-not-started { background: rgba(100,116,139,0.15); color: var(--text3); }
+
+  .goal-numbers {
+    display: flex; gap: 0; margin-bottom: 14px;
+  }
+  .goal-plan, .goal-fact {
+    flex: 1; padding: 10px 14px;
+  }
+  .goal-plan {
+    background: var(--bg2); border-radius: 10px 0 0 10px;
+    border: 1px solid var(--border); border-right: none;
+  }
+  .goal-fact {
+    background: var(--bg3); border-radius: 0 10px 10px 0;
+    border: 1px solid var(--border);
+  }
+  .goal-num-label { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .goal-num-value { font-size: 18px; font-weight: 800; color: var(--text2); }
+  .goal-fact .goal-num-value { color: var(--text); }
+
+  .goal-fact-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    padding: 0;
+    border-bottom: 2px dashed var(--border-light);
+    transition: border-color 0.3s;
+  }
+  .goal-fact-input::placeholder { color: var(--text3); font-weight: 600; font-size: 14px; }
+  .goal-fact-input:focus { border-bottom-color: var(--accent); }
+
+  .goal-bar-wrap {
+    width: 100%; height: 8px;
+    background: var(--bg); border-radius: 4px;
+    overflow: hidden; margin-bottom: 8px;
+    position: relative;
+  }
+  .goal-bar-target {
+    position: absolute; top: 0; height: 100%;
+    background: var(--border-light); border-radius: 4px;
+  }
+  .goal-bar-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease, background 0.3s;
+  }
+  .bar-green { background: var(--accent); }
+  .bar-yellow { background: var(--yellow); }
+  .bar-red { background: var(--red); }
+  .bar-blue { background: var(--blue); }
+
+  .goal-percent {
+    font-size: 12px; font-weight: 700; text-align: right;
+  }
+
+  .goal-delta {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; margin-top: 4px;
+  }
+  .delta-positive { color: var(--accent); }
+  .delta-negative { color: var(--red); }
+  .delta-neutral { color: var(--text3); }
+
+  /* Save button */
+  .save-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--card); border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .save-bar.visible { transform: translateY(0); }
+  .save-btn {
+    padding: 12px 32px; background: var(--accent); color: var(--bg);
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700;
+    border: none; border-radius: 10px; cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .save-btn:hover { filter: brightness(1.1); }
+  .save-msg { font-size: 13px; color: var(--text2); }
+  .last-saved { font-size: 11px; color: var(--text3); }
+
+  @media (max-width: 768px) {
+    body { padding: 20px 12px; }
+    .header h1 { font-size: 26px; }
+    .kpi-value { font-size: 20px; }
+    .section h2 { font-size: 20px; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .goals-year-header { flex-wrap: wrap; }
+    .goals-overall-status { margin-left: 0; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 20px; }
+    .save-bar { display: none; }
+    .table-wrap { border-color: #ddd; }
+    thead th { background: #f0f0f0; color: #333; border-color: #ddd; }
+    tbody td { color: #333; border-color: #eee; }
+    tr.row-gross td { color: #059669; }
+    tr.row-net td { color: #d97706; }
+    .kpi { background: #f8f8f8; border-color: #ddd; }
+    .kpi-value { color: #059669; }
+    .risk-card { background: #f8f8f8; border-color: #ddd; }
+    .goal-card { background: #f8f8f8; border-color: #ddd; }
+    .goal-fact-input { border-bottom-style: solid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">Ш Т А Б</div>
+    <h1>Финансовая модель 2026–2030</h1>
+    <p>Агентство интерактивных решений — ИП, НПД → УСН 6% &nbsp;|&nbsp; Трекер целей с заполняемыми полями</p>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">Выручка Год 5</div>
+      <div class="kpi-value">51.5 млн</div>
+      <div class="kpi-sub">× 14.3 к году 1</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Чистая прибыль Год 5</div>
+      <div class="kpi-value">11.3 млн</div>
+      <div class="kpi-sub">942 600 ₽/мес</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Инвест. капитал к 2030</div>
+      <div class="kpi-value">13.6 млн</div>
+      <div class="kpi-sub">цель: 22–25 млн к 2032</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Команда Год 5</div>
+      <div class="kpi-value">8 чел.</div>
+      <div class="kpi-sub">+ фриланс на проектах</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Recurring доход Год 5</div>
+      <div class="kpi-value">5.5 млн</div>
+      <div class="kpi-sub">ретейнер + аренда</div>
+    </div>
+  </div>
+
+  <!-- ДОПУЩЕНИЯ -->
+  <div class="section">
+    <div class="section-tag">Допущения</div>
+    <h2>Исходные данные</h2>
+    <div class="assumptions">
+      <div class="assumption"><div class="assumption-label">Орг. форма</div><div class="assumption-value">ИП — НПД → УСН 6%</div></div>
+      <div class="assumption"><div class="assumption-label">Личные расходы</div><div class="assumption-value">70 000 ₽/мес минимум</div></div>
+      <div class="assumption"><div class="assumption-label">Инвестиции</div><div class="assumption-value">80 000 → 250 000 ₽/мес</div></div>
+      <div class="assumption"><div class="assumption-label">Доход от студии</div><div class="assumption-value">100–200 тыс. ₽/мес</div></div>
+      <div class="assumption"><div class="assumption-label">Целевая маржа</div><div class="assumption-value">30–50%</div></div>
+      <div class="assumption"><div class="assumption-label">Разработчик</div><div class="assumption-value">1 500 ₽/ч — 40–80к/проект</div></div>
+      <div class="assumption"><div class="assumption-label">Дизайнер</div><div class="assumption-value">1 200 ₽/ч — 25–50к/проект</div></div>
+      <div class="assumption"><div class="assumption-label">Креатор</div><div class="assumption-value">30–60к за проект</div></div>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- ТРЕКЕР ЦЕЛЕЙ -->
+  <!-- ================================================================ -->
+  <div class="section goals-section">
+    <div class="section-tag">Цели</div>
+    <h2>Идём ли мы к поставленным целям</h2>
+    <p style="font-size:14px;color:var(--text3);margin-bottom:32px;">Заполняйте поля «Факт» — прогресс-бары и статусы обновятся автоматически. Данные сохраняются в браузере.</p>
+
+    <!-- ===== ГОД 1: 2026 ===== -->
+    <div class="goals-year" data-year="2026">
+      <div class="goals-year-header">
+        <div class="goals-year-title">2026</div>
+        <div class="goals-year-phase phase-launch">Запуск</div>
+        <div class="goals-overall-status status-not-started" id="status-2026">
+          <span>●</span> <span id="status-text-2026">Не начат</span>
+        </div>
+      </div>
+      <div class="goals-grid">
+        <div class="goal-card" data-goal="revenue-2026" data-plan="3600000">
+          <div class="goal-header">
+            <div class="goal-name">Выручка</div>
+            <div class="goal-status-badge badge-not-started" id="badge-revenue-2026">—</div>
+          </div>
+          <div class="goal-numbers">
+            <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">3 600 000 ₽</div></div>
+            <div class="goal-fact"><div class="goal-num-label">Факт</div><input class="goal-fact-input" type="text" placeholder="0" data-key="revenue-2026"></div>
+          </div>
+          <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-revenue-2026" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="goal-delta delta-neutral" id="delta-revenue-2026">—</div>
+            <div class="goal-percent" id="pct-revenue-2026" style="color:var(--text3)">0%</div>
+          </div>
+        </div>
+
+        <div class="goal-card" data-goal="profit-2026" data-plan="1448000">
+          <div class="goal-header">
+            <div class="goal-name">Чистая прибыль</div>
+            <div class="goal-status-badge badge-not-started" id="badge-profit-2026">—</div>
+          </div>
+          <div class="goal-numbers">
+            <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">1 448 000 ₽</div></div>
+            <div class="goal-fact"><div class="goal-num-label">Факт</div><input class="goal-fact-input" type="text" placeholder="0" data-key="profit-2026"></div>
+          </div>
+          <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-profit-2026" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="goal-delta delta-neutral" id="delta-profit-2026">—</div>
+            <div class="goal-percent" id="pct-profit-2026" style="color:var(--text3)">0%</div>
+          </div>
+        </div>
+
+        <div class="goal-card" data-goal="margin-2026" data-plan="40">
+          <div class="goal-header">
+            <div class="goal-name">Чистая маржа %</div>
+            <div class="goal-status-badge badge-not-started" id="badge-margin-2026">—</div>
+          </div>
+          <div class="goal-numbers">
+            <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">40%</div></div>
+            <div class="goal-fact"><div class="goal-num-label">Факт %</div><input class="goal-fact-input" type="text" placeholder="0" data-key="margin-2026"></div>
+          </div>
+          <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-margin-2026" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="goal-delta delta-neutral" id="delta-margin-2026">—</div>
+            <div class="goal-percent" id="pct-margin-2026" style="color:var(--text3)">0%</div>
+          </div>
+        </div>
+
+        <div class="goal-card" data-goal="projects-2026" data-plan="11">
+          <div class="goal-header">
+            <div class="goal-name">Количество проектов</div>
+            <div class="goal-status-badge badge-not-started" id="badge-projects-2026">—</div>
+          </div>
+          <div class="goal-numbers">
+            <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">11</div></div>
+            <div class="goal-fact"><div class="goal-num-label">Факт</div><input class="goal-fact-input" type="text" placeholder="0" data-key="projects-2026"></div>
+          </div>
+          <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-projects-2026" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="goal-delta delta-neutral" id="delta-projects-2026">—</div>
+            <div class="goal-percent" id="pct-projects-2026" style="color:var(--text3)">0%</div>
+          </div>
+        </div>
+
+        <div class="goal-card" data-goal="income-2026" data-plan="270700">
+          <div class="goal-header">
+            <div class="goal-name">Суммарный доход /мес</div>
+            <div class="goal-status-badge badge-not-started" id="badge-income-2026">—</div>
+          </div>
+          <div class="goal-numbers">
+            <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">270 700 ₽</div></div>
+            <div class="goal-fact"><div class="goal-num-label">Факт</div><input class="goal-fact-input" type="text" placeholder="0" data-key="income-2026"></div>
+          </div>
+          <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-income-2026" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="goal-delta delta-neutral" id="delta-income-2026">—</div>
+            <div class="goal-percent" id="pct-income-2026" style="color:var(--text3)">0%</div>
+          </div>
+        </div>
+
+        <div class="goal-card" data-goal="invest-2026" data-plan="1030000">
+          <div class="goal-header">
+            <div class="goal-name">Инвест. капитал</div>
+            <div class="goal-status-badge badge-not-started" id="badge-invest-2026">—</div>
+          </div>
+          <div class="goal-numbers">
+            <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">1 030 000 ₽</div></div>
+            <div class="goal-fact"><div class="goal-num-label">Факт</div><input class="goal-fact-input" type="text" placeholder="0" data-key="invest-2026"></div>
+          </div>
+          <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-invest-2026" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="goal-delta delta-neutral" id="delta-invest-2026">—</div>
+            <div class="goal-percent" id="pct-invest-2026" style="color:var(--text3)">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ГОД 2: 2027 ===== -->
+    <div class="goals-year" data-year="2027">
+      <div class="goals-year-header">
+        <div class="goals-year-title">2027</div>
+        <div class="goals-year-phase phase-growth">Рост</div>
+        <div class="goals-overall-status status-not-started" id="status-2027"><span>●</span> <span id="status-text-2027">Не начат</span></div>
+      </div>
+      <div class="goals-grid" id="grid-2027"></div>
+    </div>
+
+    <!-- ===== ГОД 3: 2028 ===== -->
+    <div class="goals-year" data-year="2028">
+      <div class="goals-year-header">
+        <div class="goals-year-title">2028</div>
+        <div class="goals-year-phase phase-stable">Устойчивость</div>
+        <div class="goals-overall-status status-not-started" id="status-2028"><span>●</span> <span id="status-text-2028">Не начат</span></div>
+      </div>
+      <div class="goals-grid" id="grid-2028"></div>
+    </div>
+
+    <!-- ===== ГОД 4: 2029 ===== -->
+    <div class="goals-year" data-year="2029">
+      <div class="goals-year-header">
+        <div class="goals-year-title">2029</div>
+        <div class="goals-year-phase phase-scale">Масштабирование</div>
+        <div class="goals-overall-status status-not-started" id="status-2029"><span>●</span> <span id="status-text-2029">Не начат</span></div>
+      </div>
+      <div class="goals-grid" id="grid-2029"></div>
+    </div>
+
+    <!-- ===== ГОД 5: 2030 ===== -->
+    <div class="goals-year" data-year="2030">
+      <div class="goals-year-header">
+        <div class="goals-year-title">2030</div>
+        <div class="goals-year-phase phase-mature">Зрелый бизнес</div>
+        <div class="goals-overall-status status-not-started" id="status-2030"><span>●</span> <span id="status-text-2030">Не начат</span></div>
+      </div>
+      <div class="goals-grid" id="grid-2030"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- СВОДНАЯ ТАБЛИЦА -->
+  <!-- ================================================================ -->
+  <div class="section">
+    <div class="section-tag">P&L</div>
+    <h2>Сводная таблица по годам</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Показатель</th>
+          <th><span class="year-badge">2026</span> Год 1</th>
+          <th><span class="year-badge">2027</span> Год 2</th>
+          <th><span class="year-badge">2028</span> Год 3</th>
+          <th><span class="year-badge">2029</span> Год 4</th>
+          <th><span class="year-badge">2030</span> Год 5</th>
+        </tr></thead>
+        <tbody>
+          <tr class="row-revenue"><td>Выручка</td><td>3 600 000</td><td>10 280 000</td><td>18 820 000</td><td>33 700 000</td><td>51 480 000</td></tr>
+          <tr><td>Себестоимость проектов</td><td>1 735 000</td><td>4 600 000</td><td>8 500 000</td><td>17 200 000</td><td>27 000 000</td></tr>
+          <tr class="row-gross"><td>Валовая прибыль</td><td>1 865 000</td><td>5 680 000</td><td>10 320 000</td><td>16 500 000</td><td>24 480 000</td></tr>
+          <tr><td>Валовая маржа</td><td class="margin-up">52%</td><td class="margin-up">55%</td><td class="margin-flat">55%</td><td class="margin-down">49%</td><td class="margin-down">48%</td></tr>
+          <tr class="row-separator"><td colspan="6"></td></tr>
+          <tr><td>Постоянные расходы</td><td>201 000</td><td>1 300 000</td><td>2 580 000</td><td>5 400 000</td><td>10 080 000</td></tr>
+          <tr><td>Налоги</td><td>216 000</td><td>616 800</td><td>1 129 200</td><td>2 022 000</td><td>3 088 800</td></tr>
+          <tr class="row-separator"><td colspan="6"></td></tr>
+          <tr class="row-net"><td>Чистая прибыль</td><td>1 448 000</td><td>3 763 200</td><td>6 610 800</td><td>9 078 000</td><td>11 311 200</td></tr>
+          <tr><td>Чистая маржа</td><td class="margin-up">40%</td><td class="margin-flat">37%</td><td class="margin-down">35%</td><td class="margin-down">27%</td><td class="margin-down">22%</td></tr>
+          <tr class="row-separator"><td colspan="6"></td></tr>
+          <tr><td>Доход основателя (агентство) /мес</td><td>120 700</td><td>313 600</td><td>550 900</td><td>756 500</td><td>942 600</td></tr>
+          <tr><td>Доход студия /мес</td><td>150 000</td><td>175 000</td><td>200 000</td><td>200 000</td><td>200 000</td></tr>
+          <tr class="row-total-income"><td>Суммарный доход /мес</td><td>270 700</td><td>488 600</td><td>750 900</td><td>956 500</td><td>1 142 600</td></tr>
+          <tr class="row-separator"><td colspan="6"></td></tr>
+          <tr><td>Команда (постоянка)</td><td>0</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+          <tr><td>Клиенты на ретейнере</td><td>0</td><td>3</td><td>7</td><td>12</td><td>18</td></tr>
+          <tr><td>Проектов за год</td><td>11</td><td>22</td><td>34</td><td>48</td><td>60</td></tr>
+          <tr><td>Recurring доход (год)</td><td>0</td><td>710 000</td><td>1 980 000</td><td>3 600 000</td><td>5 480 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ПРОДУКТОВЫЙ МИКС -->
+  <div class="section">
+    <div class="section-tag">Продуктовый микс</div>
+    <h2>Детализация продаж по продуктам</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Продукт</th><th>Кол-во</th><th>Ср. чек</th><th>Выручка</th><th>Себест.</th><th>Вал. прибыль</th><th>Маржа</th></tr></thead>
+        <tbody>
+          <tr class="row-product-header"><td colspan="7">Год 1 — 2026 (Запуск)</td></tr>
+          <tr><td>Интерактивный минимум</td><td>4</td><td>100 000</td><td>400 000</td><td>140 000</td><td>260 000</td><td class="margin-up">65%</td></tr>
+          <tr><td>Концепция присутствия</td><td>3</td><td>200 000</td><td>600 000</td><td>195 000</td><td>405 000</td><td class="margin-up">68%</td></tr>
+          <tr><td>Под ключ (лёгкий)</td><td>2</td><td>400 000</td><td>800 000</td><td>440 000</td><td>360 000</td><td class="margin-flat">45%</td></tr>
+          <tr><td>Под ключ (средний)</td><td>2</td><td>900 000</td><td>1 800 000</td><td>960 000</td><td>840 000</td><td class="margin-flat">47%</td></tr>
+          <tr class="row-gross"><td>Итого Год 1</td><td>11</td><td></td><td>3 600 000</td><td>1 735 000</td><td>1 865 000</td><td>52%</td></tr>
+
+          <tr class="row-product-header"><td colspan="7">Год 2 — 2027 (Рост)</td></tr>
+          <tr><td>Интерактивный минимум</td><td>6</td><td>120 000</td><td>720 000</td><td>180 000</td><td>540 000</td><td class="margin-up">75%</td></tr>
+          <tr><td>Концепция присутствия</td><td>5</td><td>250 000</td><td>1 250 000</td><td>250 000</td><td>1 000 000</td><td class="margin-up">80%</td></tr>
+          <tr><td>Под ключ (лёгкий)</td><td>3</td><td>500 000</td><td>1 500 000</td><td>780 000</td><td>720 000</td><td class="margin-flat">48%</td></tr>
+          <tr><td>Под ключ (средний)</td><td>3</td><td>1 200 000</td><td>3 600 000</td><td>1 800 000</td><td>1 800 000</td><td class="margin-flat">50%</td></tr>
+          <tr><td>Под ключ (крупный)</td><td>1</td><td>2 500 000</td><td>2 500 000</td><td>1 500 000</td><td>1 000 000</td><td class="margin-down">40%</td></tr>
+          <tr><td>Сезонное сопровождение</td><td>3</td><td>130 000</td><td>390 000</td><td>30 000</td><td>360 000</td><td class="margin-up">92%</td></tr>
+          <tr><td>Аренда оборудования</td><td>4</td><td>80 000</td><td>320 000</td><td>60 000</td><td>260 000</td><td class="margin-up">81%</td></tr>
+          <tr class="row-gross"><td>Итого Год 2</td><td>25</td><td></td><td>10 280 000</td><td>4 600 000</td><td>5 680 000</td><td>55%</td></tr>
+
+          <tr class="row-product-header"><td colspan="7">Год 3 — 2028 (Устойчивость)</td></tr>
+          <tr><td>Интерактивный минимум</td><td>8</td><td>130 000</td><td>1 040 000</td><td>160 000</td><td>880 000</td><td class="margin-up">85%</td></tr>
+          <tr><td>Концепция присутствия</td><td>6</td><td>300 000</td><td>1 800 000</td><td>360 000</td><td>1 440 000</td><td class="margin-up">80%</td></tr>
+          <tr><td>Под ключ (лёгкий)</td><td>4</td><td>500 000</td><td>2 000 000</td><td>960 000</td><td>1 040 000</td><td class="margin-flat">52%</td></tr>
+          <tr><td>Под ключ (средний)</td><td>4</td><td>1 500 000</td><td>6 000 000</td><td>3 200 000</td><td>2 800 000</td><td class="margin-flat">47%</td></tr>
+          <tr><td>Под ключ (крупный)</td><td>2</td><td>3 000 000</td><td>6 000 000</td><td>3 600 000</td><td>2 400 000</td><td class="margin-down">40%</td></tr>
+          <tr><td>Ретейнер</td><td>7</td><td>140 000</td><td>980 000</td><td>70 000</td><td>910 000</td><td class="margin-up">93%</td></tr>
+          <tr><td>Аренда оборудования</td><td>10</td><td>100 000</td><td>1 000 000</td><td>150 000</td><td>850 000</td><td class="margin-up">85%</td></tr>
+          <tr class="row-gross"><td>Итого Год 3</td><td>41</td><td></td><td>18 820 000</td><td>8 500 000</td><td>10 320 000</td><td>55%</td></tr>
+
+          <tr class="row-product-header"><td colspan="7">Год 4 — 2029 (Масштабирование)</td></tr>
+          <tr><td>Интерактивный минимум</td><td>10</td><td>150 000</td><td>1 500 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Концепция присутствия</td><td>8</td><td>350 000</td><td>2 800 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Под ключ (лёгкий)</td><td>5</td><td>600 000</td><td>3 000 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Под ключ (средний)</td><td>6</td><td>1 800 000</td><td>10 800 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Под ключ (крупный)</td><td>3</td><td>4 000 000</td><td>12 000 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Ретейнер</td><td>12</td><td>150 000</td><td>1 800 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Аренда оборудования</td><td>15</td><td>120 000</td><td>1 800 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr class="row-gross"><td>Итого Год 4</td><td>59</td><td></td><td>33 700 000</td><td>17 200 000</td><td>16 500 000</td><td>49%</td></tr>
+
+          <tr class="row-product-header"><td colspan="7">Год 5 — 2030 (Зрелый бизнес)</td></tr>
+          <tr><td>Интерактивный минимум</td><td>12</td><td>150 000</td><td>1 800 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Концепция присутствия</td><td>10</td><td>400 000</td><td>4 000 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Под ключ (лёгкий)</td><td>6</td><td>700 000</td><td>4 200 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Под ключ (средний)</td><td>8</td><td>2 000 000</td><td>16 000 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Под ключ (крупный)</td><td>4</td><td>5 000 000</td><td>20 000 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Ретейнер</td><td>18</td><td>160 000</td><td>2 880 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Аренда оборудования</td><td>20</td><td>130 000</td><td>2 600 000</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr class="row-gross"><td>Итого Год 5</td><td>78</td><td></td><td>51 480 000</td><td>27 000 000</td><td>24 480 000</td><td>48%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ПОСТОЯННЫЕ РАСХОДЫ -->
+  <div class="section">
+    <div class="section-tag">OpEx</div>
+    <h2>Постоянные операционные расходы</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Статья расходов</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+        <tbody>
+          <tr><td>ФОТ постоянных сотрудников</td><td>0</td><td>540 000</td><td>1 800 000</td><td>3 720 000</td><td>8 160 000</td></tr>
+          <tr><td>Софт / подписки / ИИ</td><td>60 000</td><td>84 000</td><td>120 000</td><td>180 000</td><td>240 000</td></tr>
+          <tr><td>Транспорт / командировки</td><td>72 000</td><td>180 000</td><td>300 000</td><td>480 000</td><td>600 000</td></tr>
+          <tr><td>Маркетинг</td><td>30 000</td><td>60 000</td><td>120 000</td><td>240 000</td><td>360 000</td></tr>
+          <tr><td>Бухгалтерия / юр.</td><td>24 000</td><td>36 000</td><td>60 000</td><td>120 000</td><td>180 000</td></tr>
+          <tr><td>Офис / коворкинг</td><td>0</td><td>0</td><td>180 000</td><td>360 000</td><td>540 000</td></tr>
+          <tr><td>Лендинг / домен / хостинг</td><td>15 000</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>Закупка оборудования</td><td>0</td><td>400 000</td><td>0</td><td>300 000</td><td>0</td></tr>
+          <tr class="row-gross"><td>Итого расходы</td><td>201 000</td><td>1 300 000</td><td>2 580 000</td><td>5 400 000</td><td>10 080 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- НАЛОГИ -->
+  <div class="section">
+    <div class="section-tag">Налоги</div>
+    <h2>Налоговая нагрузка</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Показатель</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+        <tbody>
+          <tr><td>Режим</td><td>НПД → УСН</td><td>УСН 6%</td><td>УСН 6%</td><td>УСН 6%</td><td>УСН 6%</td></tr>
+          <tr><td>НПД (2.4 млн × 6%)</td><td>144 000</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>УСН 6%</td><td>72 000</td><td>616 800</td><td>1 129 200</td><td>2 022 000</td><td>3 088 800</td></tr>
+          <tr class="row-net"><td>Итого налоги</td><td>216 000</td><td>616 800</td><td>1 129 200</td><td>2 022 000</td><td>3 088 800</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ИНВЕСТИЦИИ -->
+  <div class="section">
+    <div class="section-tag">Инвестиции</div>
+    <h2>Инвестиционный капитал (15% годовых)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Показатель</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+        <tbody>
+          <tr><td>Ежемесячный взнос</td><td>80 000</td><td>80 000</td><td>150 000</td><td>250 000</td><td>250 000</td></tr>
+          <tr class="row-gross"><td>Накопленный капитал</td><td>1 030 000</td><td>2 250 000</td><td>4 400 000</td><td>8 100 000</td><td>13 600 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--text3);">Цель к 2032: 22–25 млн ₽ → пассивный доход 270–375 тыс. ₽/мес</p>
+  </div>
+
+  <!-- КОМАНДА -->
+  <div class="section">
+    <div class="section-tag">Команда</div>
+    <h2>Рост команды</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Позиция</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+        <tbody>
+          <tr><td>Дизайнер</td><td>фриланс</td><td>парт-тайм 45к</td><td>фулл-тайм 70к</td><td>80к</td><td>2 × 85к</td></tr>
+          <tr><td>Проджект-менеджер</td><td>—</td><td>—</td><td>фулл-тайм 80к</td><td>90к</td><td>90к</td></tr>
+          <tr><td>Разработчик</td><td>фриланс</td><td>фриланс</td><td>фриланс</td><td>junior 70к</td><td>2 × 85к</td></tr>
+          <tr><td>Креатор</td><td>фриланс</td><td>фриланс</td><td>фриланс</td><td>фриланс</td><td>фриланс</td></tr>
+          <tr><td>Аккаунт / сейлз</td><td>—</td><td>—</td><td>—</td><td>70к</td><td>85к</td></tr>
+          <tr><td>Ассистент</td><td>—</td><td>—</td><td>—</td><td>—</td><td>85к</td></tr>
+          <tr class="row-gross"><td>Итого на постоянке</td><td>0</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+          <tr><td>ФОТ в год</td><td>0</td><td>540 000</td><td>1 800 000</td><td>3 720 000</td><td>8 160 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- РИСКИ -->
+  <div class="section">
+    <div class="section-tag">Риски</div>
+    <h2>Ключевые риски и решения</h2>
+    <div class="risks">
+      <div class="risk-card"><div class="risk-title">Сезонность</div><div class="risk-text">Выставочный рынок: пик весна/осень, спад лето/зима.</div><div class="risk-solution">Решение: финансовая подушка на 3 месяца</div></div>
+      <div class="risk-card"><div class="risk-title">Зависимость от основателя</div><div class="risk-text">Первые 2 года все продажи — на одном человеке.</div><div class="risk-solution">Решение: к году 3 нанять аккаунт/сейлза</div></div>
+      <div class="risk-card"><div class="risk-title">Переход НПД → УСН</div><div class="risk-text">При выручке свыше 2.4 млн переоформление.</div><div class="risk-solution">Решение: подготовить заранее, бухгалтер на связи</div></div>
+      <div class="risk-card"><div class="risk-title">Рост ФОТ > роста выручки</div><div class="risk-text">Чистая маржа падает с 40% до 22% к году 5.</div><div class="risk-solution">Решение: контролировать найм, растить ретейнеры</div></div>
+      <div class="risk-card"><div class="risk-title">Срыв крупных проектов</div><div class="risk-text">Один отменённый проект 3–5 млн обрушит квартал.</div><div class="risk-solution">Решение: диверсификация, предоплата 50%</div></div>
+      <div class="risk-card info"><div class="risk-title">Допущения</div><div class="risk-text">Средний чек +15–20%/год (выход на Москву). Проекты ×2/год за счёт сарафана и кейсов.</div></div>
+    </div>
+  </div>
+
+  <div class="footer">ШТАБ — Финансовая модель 2026–2030 &nbsp;|&nbsp; Февраль 2026 &nbsp;|&nbsp; Для внутреннего использования</div>
+</div>
+
+<!-- SAVE BAR -->
+<div class="save-bar" id="saveBar">
+  <span class="save-msg">Есть несохранённые изменения</span>
+  <button class="save-btn" onclick="saveAll()">Сохранить</button>
+  <span class="last-saved" id="lastSaved"></span>
+</div>
+
+<script>
+// ============================
+// GOALS DATA
+// ============================
+const goalsData = {
+  2027: [
+    { id: 'revenue-2027', name: 'Выручка', plan: 10280000, planDisplay: '10 280 000 ₽' },
+    { id: 'profit-2027', name: 'Чистая прибыль', plan: 3763200, planDisplay: '3 763 200 ₽' },
+    { id: 'margin-2027', name: 'Чистая маржа %', plan: 37, planDisplay: '37%' },
+    { id: 'projects-2027', name: 'Количество проектов', plan: 22, planDisplay: '22' },
+    { id: 'income-2027', name: 'Суммарный доход /мес', plan: 488600, planDisplay: '488 600 ₽' },
+    { id: 'invest-2027', name: 'Инвест. капитал', plan: 2250000, planDisplay: '2 250 000 ₽' },
+    { id: 'retainer-2027', name: 'Клиенты на ретейнере', plan: 3, planDisplay: '3' },
+    { id: 'recurring-2027', name: 'Recurring доход', plan: 710000, planDisplay: '710 000 ₽' }
+  ],
+  2028: [
+    { id: 'revenue-2028', name: 'Выручка', plan: 18820000, planDisplay: '18 820 000 ₽' },
+    { id: 'profit-2028', name: 'Чистая прибыль', plan: 6610800, planDisplay: '6 610 800 ₽' },
+    { id: 'margin-2028', name: 'Чистая маржа %', plan: 35, planDisplay: '35%' },
+    { id: 'projects-2028', name: 'Количество проектов', plan: 34, planDisplay: '34' },
+    { id: 'income-2028', name: 'Суммарный доход /мес', plan: 750900, planDisplay: '750 900 ₽' },
+    { id: 'invest-2028', name: 'Инвест. капитал', plan: 4400000, planDisplay: '4 400 000 ₽' },
+    { id: 'retainer-2028', name: 'Клиенты на ретейнере', plan: 7, planDisplay: '7' },
+    { id: 'team-2028', name: 'Команда (постоянка)', plan: 2, planDisplay: '2' }
+  ],
+  2029: [
+    { id: 'revenue-2029', name: 'Выручка', plan: 33700000, planDisplay: '33 700 000 ₽' },
+    { id: 'profit-2029', name: 'Чистая прибыль', plan: 9078000, planDisplay: '9 078 000 ₽' },
+    { id: 'margin-2029', name: 'Чистая маржа %', plan: 27, planDisplay: '27%' },
+    { id: 'projects-2029', name: 'Количество проектов', plan: 48, planDisplay: '48' },
+    { id: 'income-2029', name: 'Суммарный доход /мес', plan: 956500, planDisplay: '956 500 ₽' },
+    { id: 'invest-2029', name: 'Инвест. капитал', plan: 8100000, planDisplay: '8 100 000 ₽' },
+    { id: 'retainer-2029', name: 'Клиенты на ретейнере', plan: 12, planDisplay: '12' },
+    { id: 'team-2029', name: 'Команда (постоянка)', plan: 4, planDisplay: '4' }
+  ],
+  2030: [
+    { id: 'revenue-2030', name: 'Выручка', plan: 51480000, planDisplay: '51 480 000 ₽' },
+    { id: 'profit-2030', name: 'Чистая прибыль', plan: 11311200, planDisplay: '11 311 200 ₽' },
+    { id: 'margin-2030', name: 'Чистая маржа %', plan: 22, planDisplay: '22%' },
+    { id: 'projects-2030', name: 'Количество проектов', plan: 60, planDisplay: '60' },
+    { id: 'income-2030', name: 'Суммарный доход /мес', plan: 1142600, planDisplay: '1 142 600 ₽' },
+    { id: 'invest-2030', name: 'Инвест. капитал', plan: 13600000, planDisplay: '13 600 000 ₽' },
+    { id: 'retainer-2030', name: 'Клиенты на ретейнере', plan: 18, planDisplay: '18' },
+    { id: 'recurring-2030', name: 'Recurring доход', plan: 5480000, planDisplay: '5 480 000 ₽' }
+  ]
+};
+
+// Generate goal cards for years 2027-2030
+Object.keys(goalsData).forEach(year => {
+  const grid = document.getElementById('grid-' + year);
+  if (!grid) return;
+  goalsData[year].forEach(g => {
+    grid.innerHTML += `
+      <div class="goal-card" data-goal="${g.id}" data-plan="${g.plan}">
+        <div class="goal-header">
+          <div class="goal-name">${g.name}</div>
+          <div class="goal-status-badge badge-not-started" id="badge-${g.id}">—</div>
+        </div>
+        <div class="goal-numbers">
+          <div class="goal-plan"><div class="goal-num-label">План</div><div class="goal-num-value">${g.planDisplay}</div></div>
+          <div class="goal-fact"><div class="goal-num-label">Факт</div><input class="goal-fact-input" type="text" placeholder="0" data-key="${g.id}"></div>
+        </div>
+        <div class="goal-bar-wrap"><div class="goal-bar-target" style="width:100%"></div><div class="goal-bar-fill bar-green" id="bar-${g.id}" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="goal-delta delta-neutral" id="delta-${g.id}">—</div>
+          <div class="goal-percent" id="pct-${g.id}" style="color:var(--text3)">0%</div>
+        </div>
+      </div>`;
+  });
+});
+
+// ============================
+// INPUT HANDLING
+// ============================
+let hasChanges = false;
+
+function parseNum(str) {
+  if (!str) return 0;
+  return parseFloat(str.replace(/[^0-9.,\-]/g, '').replace(',', '.')) || 0;
+}
+
+function formatNum(n) {
+  if (n === 0) return '0';
+  return n.toLocaleString('ru-RU');
+}
+
+document.querySelectorAll('.goal-fact-input').forEach(input => {
+  input.addEventListener('input', function() {
+    hasChanges = true;
+    document.getElementById('saveBar').classList.add('visible');
+    updateGoalCard(this);
+  });
+});
+
+function updateGoalCard(input) {
+  const key = input.dataset.key;
+  const card = input.closest('.goal-card');
+  const plan = parseFloat(card.dataset.plan);
+  const fact = parseNum(input.value);
+  const pct = plan > 0 ? Math.round((fact / plan) * 100) : 0;
+  const cappedPct = Math.min(pct, 150);
+
+  // Bar
+  const bar = document.getElementById('bar-' + key);
+  bar.style.width = Math.min(cappedPct, 100) + '%';
+  bar.className = 'goal-bar-fill ' + (pct >= 90 ? 'bar-green' : pct >= 60 ? 'bar-yellow' : pct > 0 ? 'bar-red' : 'bar-green');
+
+  // Percent
+  const pctEl = document.getElementById('pct-' + key);
+  pctEl.textContent = pct + '%';
+  pctEl.style.color = pct >= 90 ? 'var(--accent)' : pct >= 60 ? 'var(--yellow)' : pct > 0 ? 'var(--red)' : 'var(--text3)';
+
+  // Delta
+  const delta = fact - plan;
+  const deltaEl = document.getElementById('delta-' + key);
+  if (fact === 0) {
+    deltaEl.textContent = '—';
+    deltaEl.className = 'goal-delta delta-neutral';
+  } else if (delta >= 0) {
+    deltaEl.textContent = '▲ +' + formatNum(Math.round(delta));
+    deltaEl.className = 'goal-delta delta-positive';
+  } else {
+    deltaEl.textContent = '▼ ' + formatNum(Math.round(delta));
+    deltaEl.className = 'goal-delta delta-negative';
+  }
+
+  // Badge
+  const badge = document.getElementById('badge-' + key);
+  if (fact === 0) {
+    badge.textContent = '—';
+    badge.className = 'goal-status-badge badge-not-started';
+  } else if (pct >= 100) {
+    badge.textContent = 'Выполнено';
+    badge.className = 'goal-status-badge badge-ahead';
+  } else if (pct >= 75) {
+    badge.textContent = 'В плане';
+    badge.className = 'goal-status-badge badge-on-track';
+  } else if (pct >= 40) {
+    badge.textContent = 'Отстаём';
+    badge.className = 'goal-status-badge badge-behind';
+  } else {
+    badge.textContent = 'Критично';
+    badge.className = 'goal-status-badge badge-behind';
+  }
+
+  // Update year status
+  updateYearStatus(key.split('-').pop());
+}
+
+function updateYearStatus(year) {
+  const cards = document.querySelectorAll(`.goals-year[data-year="${year}"] .goal-card`);
+  let totalPct = 0, count = 0, hasAny = false;
+
+  cards.forEach(card => {
+    const input = card.querySelector('.goal-fact-input');
+    const plan = parseFloat(card.dataset.plan);
+    const fact = parseNum(input.value);
+    if (fact > 0) hasAny = true;
+    const pct = plan > 0 ? (fact / plan) * 100 : 0;
+    totalPct += pct;
+    count++;
+  });
+
+  const avgPct = count > 0 ? Math.round(totalPct / count) : 0;
+  const statusEl = document.getElementById('status-' + year);
+  const textEl = document.getElementById('status-text-' + year);
+
+  if (!hasAny) {
+    statusEl.className = 'goals-overall-status status-not-started';
+    textEl.textContent = 'Не начат';
+  } else if (avgPct >= 90) {
+    statusEl.className = 'goals-overall-status status-ahead';
+    textEl.textContent = 'В плане — ' + avgPct + '%';
+  } else if (avgPct >= 60) {
+    statusEl.className = 'goals-overall-status status-on-track';
+    textEl.textContent = 'В процессе — ' + avgPct + '%';
+  } else {
+    statusEl.className = 'goals-overall-status status-behind';
+    textEl.textContent = 'Отстаём — ' + avgPct + '%';
+  }
+}
+
+// ============================
+// SAVE / LOAD (localStorage)
+// ============================
+function saveAll() {
+  const data = {};
+  document.querySelectorAll('.goal-fact-input').forEach(input => {
+    data[input.dataset.key] = input.value;
+  });
+  localStorage.setItem('shtab-goals', JSON.stringify(data));
+  localStorage.setItem('shtab-goals-saved', new Date().toISOString());
+  hasChanges = false;
+  document.getElementById('saveBar').classList.remove('visible');
+  document.getElementById('lastSaved').textContent = 'Сохранено: ' + new Date().toLocaleString('ru-RU');
+}
+
+function loadAll() {
+  const raw = localStorage.getItem('shtab-goals');
+  if (!raw) return;
+  const data = JSON.parse(raw);
+  Object.keys(data).forEach(key => {
+    const input = document.querySelector(`[data-key="${key}"]`);
+    if (input && data[key]) {
+      input.value = data[key];
+      updateGoalCard(input);
+    }
+  });
+  const savedAt = localStorage.getItem('shtab-goals-saved');
+  if (savedAt) {
+    document.getElementById('lastSaved').textContent = 'Последнее сохранение: ' + new Date(savedAt).toLocaleString('ru-RU');
+  }
+}
+
+loadAll();
+</script>
+
+</body>
+</html>
 
